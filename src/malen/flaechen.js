@@ -8,7 +8,7 @@ export const boden = () => mat({
    vec3 c=texture2D(uBoden,uv).rgb;float steil=smoothstep(.80,.62,n.y);
    vec3 s1=texture2D(uStroke,vW.xz*.11).rgb,s2=texture2D(uStroke,vW.xz*.37+.3).rgb,s3=texture2D(uStroke,vW.xz*.019).rgb;float nah=smoothstep(90.,12.,d);vec3 st=mix(s3,s1,.35+.35*nah);st=mix(st,s2,.38*nah);
    if(steil>.01){vec3 a=striche(vW,n,.075),b=striche(vW+7.,n,.24);vec3 r=mix(a,b,.35*nah+.1);float lage=texture2D(uStrokeV,vec2(vW.x+vW.z,vW.y*1.8)*.045).g;c=mix(c,c*mix(.74,1.26,smoothstep(.3,.7,r.r*.6+lage*.4)),steil);st=mix(st,r,steil);n=nrm(n+vec3((r.r-.5)*.5,0.,(r.g-.5)*.5)*steil);}
-   float gr=m.r;gSch=mix(vec3(1.),vec3(.82,1.02,1.08),gr*(1.-steil));c*=mix(1.,.84+.30*smoothstep(.35,.7,s1.g),gr);c*=1.-.16*nah*gr;c=mix(c,c*vec3(1.08,1.04,.90),smoothstep(.5,.7,s3.g)*.6*gr);
+   float gr=m.r;gSch=mix(vec3(1.),vec3(.72,1.01,1.12),gr*(1.-steil));c*=mix(1.,.84+.30*smoothstep(.35,.7,s1.g),gr);c*=1.-.16*nah*gr;c=mix(c,c*vec3(1.08,1.04,.90),smoothstep(.5,.7,s3.g)*.6*gr);
    float weg=m.g;c*=1.+(s2.r-.5)*.25*weg*nah;
    vec3 o=malen(c,n,vW,st,mix(.6,1.,m.a),.12);gl_FragColor=vec4(luft(o,vW),1.);}` });
 // Gras lebt ganz auf der Grafikkarte: ein Teppich, der mit der Kamera mitwandert und sich seine Höhe aus der Karte holt
@@ -32,7 +32,7 @@ export const halm = (o) => mat({ side: THREE.DoubleSide, u: { uTeppich: { value:
    float t=fract(iP.w*17.3+floor(texture2D(uStroke,p*.011).r*5.)*.37);vec3 f=t<.3?vec3(1.05,.98,.98):t<.5?vec3(1.05,.82,.42):t<.72?vec3(.98,.66,.80):t<.9?vec3(.72,.68,1.06):vec3(1.05,.56,.46);vC=mix(vC*vec3(.72,.85,.6),f,bl.x);
    #endif
    gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-  f: `${VT}varying float vH,vB;${LICHT}void main(){schnitt(vW);gSch=vec3(.80,1.02,1.08);vec3 n=nrm(vN),st=texture2D(uStroke,vW.xz*.13).rgb;
+  f: `${VT}varying float vH,vB;${LICHT}void main(){schnitt(vW);gSch=vec3(.70,1.01,1.12);vec3 n=nrm(vN),st=texture2D(uStroke,vW.xz*.13).rgb;
    #ifdef BLUME
    vec3 c=vC;vec3 o=malen(c,n,vW,st,.95,.2);
    #else
@@ -51,7 +51,7 @@ export const laub = (karte, tiefe) => mat({ side: THREE.DoubleSide, u: { uKarte:
    #ifdef TIEFE
    gl_FragColor=vec4(1.);
    #else
-   schnitt(vW);vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=vec3(.72,1.05,1.06);
+   schnitt(vW);vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=mix(vec3(.92,.86,1.02),vec3(.58,1.00,1.14),smoothstep(-.06,.05,vC.g-vC.r));
    vec3 st=vec3(t.b,texture2D(uStroke,vW.xz*.05+vW.y*.04).g,t.b);vec3 c=vC*(.80+.50*t.b);vec3 o=malen(c,n,vW,st,.55+.45*vAO,.35);float g=pow(clamp(dot(normalize(vW-cameraPosition),uSun),0.,1.),4.);o+=vC*uSunCol*g*.38*vAO;gl_FragColor=vec4(luft(o,vW),.15);
    #endif
   }` });

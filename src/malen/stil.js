@@ -40,7 +40,7 @@ vec3 malen(vec3 alb,vec3 n,vec3 w,vec3 st,float ao,float rimK){
   vec3 V=normalize(cameraPosition-w);float nl=dot(n,uSun),k=st.r-.5,sh=schatten(w,n,st.b);
   float l=smoothstep(-.10,.34,nl+k*.55)*smoothstep(.12,.78,sh+k*.34),hi=smoothstep(.60,.94,nl*sh+k*.5);
   vec3 a=alb*(1.+k*.34);a=mix(a,a*vec3(1.1,.96,1.06),(st.g-.5)*1.1);
-  float lu=dot(a,vec3(.33,.45,.22));vec3 dark=mix(a,vec3(lu),.22)*uShade*gSch*1.04+uAmb*(.62+.45*n.y)*(.7+.9*lu);dark*=mix(vec3(.64,.60,.84),vec3(1.),ao);
+  float lu=dot(a,vec3(.33,.45,.22));vec3 dark=mix(a,vec3(lu),.22)*uShade*gSch*1.04+uAmb*(.62+.45*n.y)*(.7+.9*lu);dark*=mix(vec3(.64,.60,.84),vec3(1.),ao);dark=max(vec3(0.),mix(vec3(dot(dark,vec3(.3,.45,.25))),dark,1.22));
   vec3 c=mix(dark,a*uSunCol,l*mix(.72,1.,ao));c+=a*uSunCol*hi*.20;
   float fr=clamp(1.-dot(n,V),0.,1.);fr*=fr*fr;c+=uRim*fr*rimK*(.35+.65*l)*(.7+.6*st.r);
   c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*uFam*1.9,uFamK);

@@ -54,6 +54,8 @@ for (let m = 0; m < 70; m++) for (let j = 1; j < N - 1; j++) for (let i = 1; i <
 zeit('Wege');
 // Moortümpel
 for (let k = 0; k < N * N; k++) if (g.moor[k] > .55 && land[k] > 30 && hoehe[k] < SEEN.moor.h + .8 && wasser[k] < -50) wasser[k] = SEEN.moor.h; for (let k = 0; k < N * N; k++) if (land[k] < 26 && wasser[k] < -50 && hoehe[k] < 1.2) wasser[k] = 0; for (let k = 0; k < N * N; k++) if (land[k] < -20) wasser[k] = max(wasser[k], 0);
+// Insel der Klanglinde im Spiegelsee
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = i - H2, z = j - H2, d = hypot(x - 16, z + 34); if (d > 34) continue; const k = id(i, j), e = d + (fbm(x * .09 + 3, z * .09, 3) - .5) * 9, t = glatt(24, 12.5, e); hoehe[k] = misch(hoehe[k], 14.5 + (fbm(x * .1, z * .1, 2) - .5) * 1.1 - e * .03, t); }
 // ---------- Ableitungen ----------
 const stei = F(); for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) stei[id(i, j)] = hypot(hoehe[id(i + 1, j)] - hoehe[id(i - 1, j)], hoehe[id(i, j + 1)] - hoehe[id(i, j - 1)]) / 2;
 const w4 = weich(hoehe, 3, 2), w20 = weich(hoehe, 12, 2), ao = F(); for (let k = 0; k < N * N; k++) ao[k] = klemm(1 - max(0, w4[k] - hoehe[k]) * .22 - max(0, w20[k] - hoehe[k]) * .035, .25, 1);
@@ -97,6 +99,8 @@ for (let z = -506; z < 506; z += 3.1) for (let x = -506; x < 506; x += 3.1) {
   else if (M === 'moor') { if (u < .035 && frei(X, Z, 4)) setz('weide', X, Z, zuf(.9, 1.5), 1, 3); else if (u < .10) setz('farn', X, Z, zuf(.6, 1.1), 1, .6); else if (u < .13) setz('pilz', X, Z, zuf(.4, 1.1), 1, .6); else if (u < .15) setz('grabstein', X, Z, zuf(.6, 1.1), 1, .8); else if (u < .19) setz('busch', X, Z, zuf(.6, 1), 1, 1); else if (u < .2) F2('stumpf', zuf(.8, 1.2)); }
   else { const sn = schneeK[k], hoch = glatt(118, 96, h); if (u < (.05 + hain * .16) * hoch && frei(X, Z, 2.4)) setz('tanne', X, Z, zuf(.9, 1.7), 1, 1.7, sn > .4 ? 1 + r() * .01 : r() * .8); else if (u < .19 && sn < .5) setz('busch', X, Z, zuf(.6, 1), 1, 1); else if (u < .235) setz('fels', X, Z, zuf(.6, 1.9), 1, 1.4); else if (u < .245 && sn > .6) setz('eiskristall', X, Z, zuf(.6, 1.5), 1, .8); }
 }
+// Die alte Klanglinde und ihr Hain
+setz('kirsch', 9, -43, 2.1, 1, 4); setz('kirsch', 25.5, -38, 1.1, 1, 3); setz('weide', 21, -45.5, 1.0, 1, 3); setz('birke', 6, -30, 1.0, 1, 2);
 // Pappelreihen an den Feldwegen, von Hand gesetzt
 for (const [a, b, n] of [[[112, 236], [196, 250], 11], [[-22, 226], [-18, 176], 7], [[-58, 194], [-134, 182], 9]]) for (let i = 0; i < n; i++) { const t = i / (n - 1), X = misch(a[0], b[0], t), Z = misch(a[1], b[1], t) + 5.4; if (wAt(X, Z) < -50) setz('pappel', X, Z, .95 + r() * .3, 1, 1); }
 zeit('Pflanzen ' + pfl.length);
