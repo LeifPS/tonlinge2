@@ -1,0 +1,22 @@
+{
+  "name": "tonlinge2",
+  "version": "0.1.0",
+  "description": "Tonlinge 2: Der Tag, an dem das Lied zerbrach",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "bau": "bash werkzeug/bau.sh",
+    "welt": "bash werkzeug/welt.sh && bash werkzeug/wolken.sh",
+    "modelle": "node werkzeug/modelle.mjs",
+    "klang": "python3 werkzeug/klang.py"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/milonga": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "meshoptimizer": "^1.3.0",
+    "pngjs": "^7.0.0",
+    "three": "^0.188.0"
+  }
+}
