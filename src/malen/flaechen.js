@@ -143,7 +143,7 @@ export const wasser = (o = {}) => mat({ trans: true, u: { uFluss: { value: o.flu
    float fr=.10+.90*pow(1.-clamp(dot(V,n),0.,1.),3.2);float sh=schatten(vW,vec3(0.,1.,0.),s.b);
    vec3 k=mix(uFlach,uTief,smoothstep(.1,2.6,tief+(s.g-.5)*.8));k=k*(uShade*.75+uSunCol*.42*sh)+uSky1*.06;
    vec3 c=mix(k,him,clamp(fr,0.,.94));c=mix(c,him*1.05+.02,smoothstep(.56,.66,s.r)*.32);c*=1.-smoothstep(.44,.30,s.r)*.18;
-   vec3 H=normalize(V+uSun);float gl=pow(clamp(dot(n,H),0.,1.),90.)*2.2+smoothstep(.70,.78,s2.r*.6+s.b*.4)*pow(clamp(dot(normalize(vec3(R.x,0.,R.z)),normalize(vec3(uSun.x,0.,uSun.z))),0.,1.),10.)*.9;c+=uSunCol*gl*sh*.9;
+   vec3 H=normalize(V+uSun);float gz=clamp(dot(n,H),0.,1.),gl=pow(gz,70.)*smoothstep(.56,.70,s2.r*.55+s.g*.45)*1.15+pow(gz,900.)*.8+smoothstep(.70,.78,s2.r*.6+s.b*.4)*pow(clamp(dot(normalize(vec3(R.x,0.,R.z)),normalize(vec3(uSun.x,0.,uSun.z))),0.,1.),10.)*.9;c+=uSunCol*gl*sh*.9;
    float sch=smoothstep(.20,.05,tief+(s.r-.5)*.34)+smoothstep(.03,.0,abs(tief-.42-.10*sin(t*.9+q.x*.6)+(s2.r-.5)*.35))*.55;c=mix(c,mix(uFog,vec3(1.),.45)*(.5+.5*sh),clamp(sch,0.,1.)*.75);
    c=lichter(vec3(.7),n,vW,s2.r-.5,c);gl_FragColor=vec4(luft(c,vW),smoothstep(-.02,.10,tief)*mix(.72,.97,smoothstep(.0,1.4,tief+fr)));}` });
 export const wasserfall = () => mat({ trans: true, side: THREE.DoubleSide,

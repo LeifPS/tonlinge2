@@ -52,7 +52,7 @@ input,select{font:inherit;color:var(--tinte)}
 .tat{position:absolute;left:50%;bottom:calc(9vh + var(--su));transform:translate(-50%,12px);opacity:0;transition:opacity .2s,transform .2s;padding:10px 30px 12px;background:var(--zug-nacht) center/100% 100% no-repeat;font-size:19px;font-weight:800;white-space:nowrap;display:flex;gap:10px;align-items:center}
 .tat.da{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
 .taste{display:inline-block;min-width:26px;text-align:center;background:var(--creme);color:var(--tinte);border-radius:7px;padding:1px 8px 2px;font-weight:800;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.hinw{position:absolute;left:50%;top:calc(17vh + var(--so));transform:translate(-50%,-14px);opacity:0;transition:opacity .35s,transform .35s;max-width:min(560px,84vw);text-align:center;padding:14px 40px 16px;background:var(--zug-nacht) center/100% 100% no-repeat;font-size:18px}
+.hinw{position:absolute;left:50%;top:calc(17vh + var(--so));transform:translate(-50%,-14px);opacity:0;transition:opacity .35s,transform .35s;width:max-content;max-width:min(560px,88vw);text-align:center;padding:14px 40px 16px;background:var(--zug-nacht) center/100% 100% no-repeat;font-size:18px}
 .hinw.da{opacity:1;transform:translate(-50%,0)}
 .gew{position:absolute;right:calc(18px + var(--sr));bottom:calc(24vh + var(--su));display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .gew div{display:flex;align-items:center;gap:8px;padding:4px 16px 5px 18px;background:var(--zug-nacht) center/100% 100% no-repeat;font-weight:800;animation:rein .3s,raus .5s 2.6s forwards}
@@ -195,3 +195,6 @@ img:not([src]){visibility:hidden}
 .wahlr .kn.leise{background-image:var(--zug-papier)}
 .schild{position:absolute;left:0;top:0;padding:3px 16px 5px;background:var(--zug-nacht) center/100% 100% no-repeat;font-weight:800;font-size:15px;white-space:nowrap;display:none}
 .ueber.hoch{bottom:auto;top:calc(12px + var(--so));right:calc(14px + var(--sr));background:var(--zug-nacht) center/100% 100% no-repeat;padding:9px 22px 11px;opacity:.92;z-index:3}
+
+:has(>.flugz)>.hinw{top:calc(150px + var(--so))}:has(>.flugz) .ziel{visibility:hidden}@media (orientation:portrait){.hinw{top:calc(25vh + var(--so))}.flugz{top:calc(112px + var(--so))}:has(>.flugz)>.hinw{top:calc(25vh + var(--so))}}
+@media (orientation:portrait){.ort{top:calc(37vh + var(--so))}}
