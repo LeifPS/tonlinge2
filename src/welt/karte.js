@@ -1,6 +1,7 @@
 // Liest die gerechneten Weltkarten und beantwortet Fragen nach Höhe, Wasser, Gebiet
+/* global BAU */
 import * as THREE from 'three'; import { gunzipSync } from 'fflate'; import { klemm, floor, hypot } from '../kern/mathe.js';
-export async function entpacke(url) { const r = await fetch(url); if (!r.ok) throw new Error('Datei fehlt: ' + url); const b = new Uint8Array(await r.arrayBuffer()); if (b[0] !== 0x1f || b[1] !== 0x8b) return b; if (typeof DecompressionStream !== 'undefined') try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); } catch (e) { void e; } return gunzipSync(b); }
+export async function entpacke(url) { const r = await fetch(url + '?v=' + BAU); if (!r.ok) throw new Error('Datei fehlt: ' + url); const b = new Uint8Array(await r.arrayBuffer()); if (b[0] !== 0x1f || b[1] !== 0x8b) return b; if (typeof DecompressionStream !== 'undefined') try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); } catch (e) { void e; } return gunzipSync(b); }
 export class Karte {
   constructor(b) {
     const k = new DataView(b.buffer, b.byteOffset).getUint32(0, true), H = this.kopf = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + k))), basis = 4 + k, N = this.n = H.n, m = this.m = H.m, nn = N * N; const roh = (f) => { const [o, n] = H.felder[f]; return b.subarray(basis + o, basis + o + n); };
