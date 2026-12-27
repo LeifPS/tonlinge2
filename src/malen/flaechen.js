@@ -46,12 +46,12 @@ export const laub = (karte, tiefe) => mat({ side: THREE.DoubleSide, u: { uKarte:
   void main(){float c=cos(iB.x),s=sin(iB.x);vec3 k=vec3(aK.x*c+aK.z*s,aK.y,-aK.x*s+aK.z*c)*iA.w;vec3 n=vec3(aN.x*c+aN.z*s,aN.y,-aN.x*s+aN.z*c);vec3 z=iA.xyz+k;vec4 wi=wehen(z);float hk=clamp(k.y*.12,0.,1.);z.xz+=wi.xz*hk*.30;
    float a=aZ.z+wi.x*.10;vec2 q=position.xy;vec2 r=vec2(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a))*aZ.x*iA.w;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
    float nahe=smoothstep(.8,3.2,distance(cameraPosition,z));vec3 w=z+(Re*r.x+O*r.y)*mix(.05,1.,nahe);w+=n*aZ.x*iA.w*.12;vW=w;vN=n;vS=sin(a);vC=iB.yzw;vAO=aZ.w;vec2 e=step(0.,position.xy);vQ=vec2((e.x+mod(aZ.y,4.))*.25,1.-((1.-e.y)+floor(aZ.y/4.))/3.);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-  f: `varying vec2 vQ;varying float vAO,vS;${VT}${LICHT}uniform sampler2D uKarte;uniform mat4 viewMatrix2;
+  f: `varying vec2 vQ;varying float vAO,vS;${VT}${LICHT}uniform sampler2D uKarte;uniform vec3 uHero;
   void main(){vec4 t=texture2D(uKarte,vQ);if(t.a<.42)discard;
    #ifdef TIEFE
    gl_FragColor=vec4(1.);
    #else
-   schnitt(vW);vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=mix(vec3(.92,.86,1.02),vec3(.66,.97,1.09),smoothstep(-.06,.05,min(vC.g-vC.r,vC.g-vC.b)));
+   schnitt(vW);{vec3 zh=uHero+vec3(0.,1.05,0.)-cameraPosition;float zl=dot(zh,zh);if(zl<150.){float zt=clamp(dot(vW-cameraPosition,zh)/zl,0.,1.),zq=distance(vW,cameraPosition+zh*zt);if(zt<.93&&zq<.35+.95*zt+(texture2D(uStroke,vQ*3.).r-.5)*.9)discard;}if(distance(vW,cameraPosition)<.9)discard;}vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=mix(mix(vec3(.72,.86,1.40),vec3(.92,.86,1.02),smoothstep(.40,.65,vC.b)),vec3(.66,.97,1.12),smoothstep(-.06,.05,min(vC.g-vC.r,vC.g-vC.b)));
    vec3 st=vec3(t.b,texture2D(uStroke,vW.xz*.05+vW.y*.04).g,t.b);vec3 c=vC*(.80+.50*t.b);vec3 o=malen(c,n,vW,st,.55+.45*vAO,.35);float g=pow(clamp(dot(normalize(vW-cameraPosition),uSun),0.,1.),4.);o+=vC*uSunCol*g*.38*vAO;gl_FragColor=vec4(luft(o,vW),.15);
    #endif
   }` });
