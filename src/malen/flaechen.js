@@ -51,7 +51,7 @@ export const laub = (karte, tiefe) => mat({ side: THREE.DoubleSide, u: { uKarte:
    #ifdef TIEFE
    gl_FragColor=vec4(1.);
    #else
-   schnitt(vW);vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=mix(vec3(.92,.86,1.02),vec3(.58,1.00,1.14),smoothstep(-.06,.05,vC.g-vC.r));
+   schnitt(vW);vec2 q=t.rg*2.-1.;vec3 Re=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),O=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 n=nrm(vN*1.15+(Re*q.x+O*q.y)*.34);gSch=mix(vec3(.92,.86,1.02),vec3(.58,1.00,1.14),smoothstep(-.06,.05,min(vC.g-vC.r,vC.g-vC.b)));
    vec3 st=vec3(t.b,texture2D(uStroke,vW.xz*.05+vW.y*.04).g,t.b);vec3 c=vC*(.80+.50*t.b);vec3 o=malen(c,n,vW,st,.55+.45*vAO,.35);float g=pow(clamp(dot(normalize(vW-cameraPosition),uSun),0.,1.),4.);o+=vC*uSunCol*g*.38*vAO;gl_FragColor=vec4(luft(o,vW),.15);
    #endif
   }` });
