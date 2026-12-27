@@ -12,7 +12,7 @@ export class Raum extends DurableObject {
     if (m.a === 'hallo') { const neu = !A.da; A.da = 1; A.n = name(m.n); A.k = kleid(m.k); ws.serializeAttachment(A); if (neu) ws.send(JSON.stringify({ a: 'du', i: A.i, L: this.alle().filter(([w, a]) => w !== ws && a.da).map(([, a]) => ({ i: a.i, n: a.n, k: a.k })) })); this.sende({ a: neu ? 'neu' : 'kleid', i: A.i, n: A.n, k: A.k }, ws); return; } if (!A.da) return;
     if (m.a === 'z' && Array.isArray(m.d) && m.d.length <= 14) this.sende({ a: 'z', i: A.i, d: m.d.map((v) => (typeof v === 'number' && Number.isFinite(v) ? v : id(v))) }, ws); else if (m.a === 'ton' && Number.isFinite(m.m)) this.sende({ a: 'ton', i: A.i, s: id(m.s), m: Math.round(m.m), d: Math.min(4, Number(m.d) || .4) }, ws); else if (m.a === 'zeit' && Number.isFinite(m.t)) this.sende({ a: 'zeit', i: A.i, t: Math.max(0, Math.min(.999, m.t)), still: m.still ? 1 : 0 }, ws);
   }
-  webSocketClose(ws) { const A = ws.deserializeAttachment(); if (A?.da) this.sende({ a: 'weg', i: A.i }, ws); if (A) this.takt.delete(A.i); }
+  webSocketClose(ws) { const A = ws.deserializeAttachment(); if (A?.da) this.sende({ a: 'weg', i: A.i }, ws); if (A) { this.takt.delete(A.i); A.da = 0; ws.serializeAttachment(A); } try { ws.close(1000, 'bis bald'); } catch { /* war schon zu */ } }
   webSocketError(ws) { this.webSocketClose(ws); }
 }
 export default {
