@@ -4,7 +4,7 @@ const C = (r = 0, g = 0, b = 0) => ({ value: new THREE.Color(r, g, b) }), V4 = (
 export const LICHTER = 8, TAKTE = 4;
 export const U = {
   uTime: { value: 0 }, uSun: { value: new THREE.Vector3(.5, .7, .3).normalize() }, uSunCol: C(), uShade: C(), uAmb: C(), uRim: C(), uFog: C(), uFogSun: C(), uFogHi: C(), uFogP: V4(60, 700, 6, .05), uFam: C(), uFamK: { value: .2 },
-  uSky1: C(), uSky2: C(), uSky3: C(), uStars: { value: 0 }, uWind: { value: 1 }, uHero: { value: new THREE.Vector3() }, uAurora: { value: 0 },
+  uSky1: C(), uSky2: C(), uSky3: C(), uStars: { value: 0 }, uWind: { value: 1 }, uHero: { value: new THREE.Vector3() }, uMaehen: { value: new THREE.Vector4(-78, 316, 10.5, 0) }, uAurora: { value: 0 },
   uStroke: { value: null }, uStrokeV: { value: null }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowOn: { value: 1 },
   uHoehe: { value: null }, uNormal: { value: null }, uMaske: { value: null }, uBoden: { value: null }, uWelt: V4(-512, -512, 1 / 1024, 1025),
   uL: { value: Array.from({ length: LICHTER }, () => new THREE.Vector4(0, -999, 0, 1)) }, uLC: { value: Array.from({ length: LICHTER }, () => new THREE.Color(0, 0, 0)) },

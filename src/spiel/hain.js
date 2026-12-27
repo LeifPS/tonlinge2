@@ -1,5 +1,5 @@
 // Der eigene Hain: zehn Ausbaustufen, Bewohner und das Abendlied
-import { Tonling } from './wesen.js'; import { ARTEN } from '../inhalt/arten.js'; import { sin, cos, TAU, hypot, atan2, PI, min } from '../kern/mathe.js';
+import { Tonling } from './wesen.js'; import { U } from '../malen/stil.js'; import { ARTEN } from '../inhalt/arten.js'; import { sin, cos, TAU, hypot, atan2, PI, min } from '../kern/mathe.js';
 const X = -78, Z = 318, um = (m, r, L, g = 1, d = 0, o = {}) => L.map((w) => { const x = X + sin(w * TAU) * r, z = Z + cos(w * TAU) * r; return [m, x, z, atan2(X - x, Z - z) + d, g, o]; });
 export const HAINSTUFEN = [
   { n: 'Gemähter Platz', t: 'Ein bisschen Ordnung, eine Bank und eine Laterne. Vier Freunde ziehen ein.', noten: 80, arten: 2, holz: { linde: 2 }, d: [['bank', -70, 316, -1.7, 1], ...um('laterne', 9, [.62], 1.1, PI / 2), ['pult', -83.6, 310.4, .8, 1]] },
@@ -15,7 +15,7 @@ export const HAINSTUFEN = [
 ];
 export class Hain {
   constructor(sp) { this.sp = sp; this.L = []; this.gebaut = 0; }
-  baue() { const s = this.sp.st.hain.stufe; for (; this.gebaut < s; this.gebaut++) this.sp.zonen.welt.dinge.setze(HAINSTUFEN[this.gebaut].d, this.sp.zonen.welt.land.k); }
+  baue() { const s = this.sp.st.hain.stufe; U.uMaehen.value.w = s ? 1 : 0; for (; this.gebaut < s; this.gebaut++) this.sp.zonen.welt.dinge.setze(HAINSTUFEN[this.gebaut].d, this.sp.zonen.welt.land.k); }
   rate() { const st = this.sp.st, s = st.hain.stufe; if (!s) return 0; let v = 0; for (const id in st.dex) if (st.dex[id].n) v += [1, 1.6, 2.6, 4, 7][ARTEN[id]?.r ?? 0]; return v * (.6 + s * .35) * (st.nachklang ? 1.5 : 1); } // Noten je Stunde
   ernte() { const h = this.sp.st.hain; if (!h.stufe) return 0; return Math.floor(this.rate() * min(12, (Date.now() - (h.t || Date.now())) / 3.6e6 + (h.rest || 0))); }
   ernten() { const e = this.ernte(); if (!e) return; const h = this.sp.st.hain; h.t = Date.now(); h.rest = 0; this.sp.gewinn({ noten: e, roh: 1 }); this.sp.klang.noten(5); this.sp.sichere(); }

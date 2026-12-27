@@ -13,13 +13,13 @@ export const boden = () => mat({
    vec3 o=malen(c,n,vW,st,mix(.6,1.,m.a),.12);gl_FragColor=vec4(luft(o,vW),1.);}` });
 // Gras lebt ganz auf der Grafikkarte: ein Teppich, der mit der Kamera mitwandert und sich seine Höhe aus der Karte holt
 export const halm = (o) => mat({ side: THREE.DoubleSide, u: { uTeppich: { value: new THREE.Vector4(o.L, o.innen, o.aussen, o.gr) } }, def: o.blume ? { BLUME: 1 } : {},
-  v: `attribute vec4 iP;attribute float hoch0;attribute vec3 bl;${VT}varying float vH,vB;uniform vec4 uTeppich;uniform vec3 uHero;uniform float uTime;${KARTE}${WIND}uniform sampler2D uStroke;
+  v: `attribute vec4 iP;attribute float hoch0;attribute vec3 bl;${VT}varying float vH,vB;uniform vec4 uTeppich,uMaehen;uniform vec3 uHero;uniform float uTime;${KARTE}${WIND}uniform sampler2D uStroke;
   void main(){float L=uTeppich.x;vec2 b=iP.xy*L;vec2 p=b+floor((cameraPosition.xz-b)/L+.5)*L;float d=distance(p,cameraPosition.xz);vec2 uv=kuv(p);vec4 m=texture2D(uMaske,uv);float fl=texture2D(uStroke,p*.021).g;
    float g=smoothstep(.10,.75,m.r*(.55+.9*fl)-iP.w*.30);float rand=smoothstep(uTeppich.z,uTeppich.z*.80,d)*smoothstep(uTeppich.y*.86,uTeppich.y,d+.01)*smoothstep(.6,2.3,d);
    #ifdef BLUME
    float wo=smoothstep(.56,.64,texture2D(uStroke,p*.0075+.21).r*.6+texture2D(uStroke,p*.03).g*.4);g=step(.02,g*wo*m.r-iP.w*.25);
    #endif
-   float s=uTeppich.w*(.62+.7*fract(iP.z*7.31))*g*rand;if(uv.x<.002||uv.y<.002||uv.x>.998||uv.y>.998)s=0.;
+   float s=uTeppich.w*(.62+.7*fract(iP.z*7.31))*g*rand*(1.-uMaehen.w*.80*smoothstep(uMaehen.z,uMaehen.z*.72,distance(p,uMaehen.xy)+(fl-.5)*3.));if(uv.x<.002||uv.y<.002||uv.x>.998||uv.y>.998)s=0.;
    if(s<.04){gl_Position=vec4(2.,2.,2.,1.);return;}
    float h=hoch(p),a=iP.z*6.2832,c=cos(a),si=sin(a);vec3 q=position*s;q=vec3(q.x*c-q.z*si,q.y,q.x*si+q.z*c);vec3 w=vec3(p.x,h-.05,p.y)+q;
    vec4 wi=wehen(w);float k=hoch0*hoch0;w.xz+=wi.xz*k*s*.42;w.y-=dot(wi.xz,wi.xz)*k*s*.07;
