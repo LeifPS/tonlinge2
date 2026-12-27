@@ -40,7 +40,7 @@ vec3 malen(vec3 alb,vec3 n,vec3 w,vec3 st,float ao,float rimK){
   vec3 V=normalize(cameraPosition-w);float nl=dot(n,uSun),k=st.r-.5,sh=schatten(w,n,st.b);
   float l=smoothstep(-.10,.34,nl+k*.55)*smoothstep(.12,.78,sh+k*.34),hi=smoothstep(.60,.94,nl*sh+k*.5);
   vec3 a=alb*(1.+k*.34);a=mix(a,a*vec3(1.1,.96,1.06),(st.g-.5)*1.1);
-  float lu=dot(a,vec3(.33,.45,.22));vec3 dark=mix(a,vec3(lu),.22)*uShade*gSch*1.04+uAmb*(.62+.45*n.y)*(.7+.9*lu);dark*=mix(vec3(.64,.60,.84),vec3(1.),ao);dark=max(vec3(0.),mix(vec3(dot(dark,vec3(.3,.45,.25))),dark,1.22));
+  float lu=dot(a,vec3(.33,.45,.22));vec3 dark=mix(a,vec3(lu),.22)*uShade*gSch*1.04+uAmb*(.62+.45*n.y)*(.7+.9*lu);dark*=mix(vec3(.64,.60,.84),vec3(1.),ao);dark=max(vec3(0.),mix(vec3(dot(dark,vec3(.3,.45,.25))),dark,1.15));
   vec3 c=mix(dark,a*uSunCol,l*mix(.72,1.,ao));c+=a*uSunCol*hi*.20;
   float fr=clamp(1.-dot(n,V),0.,1.);fr*=fr*fr;c+=uRim*fr*rimK*(.35+.65*l)*(.7+.6*st.r);
   c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*uFam*1.9,uFamK);
@@ -61,7 +61,7 @@ const T = (o) => ({ rim: [.46, .41, .34], stars: 0, fp: [50, 620, 7, .06], famK:
 export const STIMMUNG = {
   morgen: T({ sun: [1.12, .98, .80], shade: [.53, .50, .75], amb: [.12, .11, .18], fog: [.90, .82, .84], fogSun: [1.06, .94, .74], fogHi: [.88, .82, .88], fam: [.62, .55, .56], famK: .16, sky: [[.42, .62, .76], [.78, .84, .83], [1.02, .91, .72]], dir: [-.62, .42, -.66], strahl: .55, warm: .3, fp: [36, 430, 12, .06] }),
   tag: T({ sun: [1.13, 1.05, .90], shade: [.52, .54, .80], amb: [.12, .125, .19], fog: [.76, .83, .92], fogSun: [.98, .95, .86], fogHi: [.82, .86, .94], fam: [.56, .56, .54], famK: .07, sky: [[.26, .52, .80], [.56, .77, .92], [.92, .93, .88]], dir: [-.42, .82, -.38], strahl: .25, warm: 0, fp: [80, 900, 5, .04] }),
-  gold: T({ sun: [1.18, .98, .70], shade: [.54, .48, .74], amb: [.125, .105, .175], rim: [.56, .43, .27], fog: [.90, .78, .76], fogSun: [1.12, .92, .58], fogHi: [.88, .76, .80], fam: [.62, .53, .47], famK: .18, sky: [[.34, .57, .75], [.80, .80, .72], [1.06, .84, .52]], dir: [.66, .36, -.66], strahl: .9, warm: .5, fp: [44, 520, 9, .06] }),
+  gold: T({ sun: [1.18, .98, .70], shade: [.54, .48, .74], amb: [.125, .105, .175], rim: [.56, .43, .27], fog: [.90, .78, .76], fogSun: [1.12, .92, .58], fogHi: [.88, .76, .80], fam: [.62, .53, .47], famK: .18, sky: [[.34, .57, .75], [.80, .80, .72], [1.06, .84, .52]], dir: [.66, .36, -.66], strahl: .62, warm: .5, fp: [44, 520, 9, .06] }),
   daemmer: T({ sun: [1.04, .75, .70], shade: [.44, .39, .68], amb: [.105, .085, .19], rim: [.52, .36, .40], fog: [.62, .53, .72], fogSun: [1.0, .68, .58], fogHi: [.58, .51, .72], fam: [.50, .43, .60], famK: .28, sky: [[.25, .29, .54], [.53, .48, .70], [1.0, .68, .58]], stars: .35, dir: [.74, .30, -.60], strahl: .5, warm: 1, wolk: .4, fp: [34, 420, 9, .07] }),
   nacht: T({ sun: [.56, .60, 1.0], shade: [.24, .25, .50], amb: [.065, .065, .145], rim: [.32, .34, .60], fog: [.31, .31, .56], fogSun: [.50, .48, .76], fogHi: [.36, .35, .60], fam: [.36, .36, .62], famK: .36, sky: [[.075, .095, .235], [.20, .22, .45], [.52, .42, .60]], stars: 1, dir: [-.44, .62, -.65], strahl: .35, warm: 1, wolk: .4, fp: [34, 430, 9, .07] }),
 };

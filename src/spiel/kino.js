@@ -14,7 +14,7 @@ export class Kino {
   // ---------- Werkzeug ----------
   warten(s) { return new Promise((r) => { if (this.schnell) return r(); this.T.push({ s, r }); }); }
   bild(dt) { for (const t of this.T.slice()) { t.s -= dt; if (t.s <= 0 || this.schnell) { this.T.splice(this.T.indexOf(t), 1); t.r(); } } if (this.k) this.k.t = min(this.k.d, this.k.t + dt); for (const id in this.riesen) this.riesen[id].bild(dt); this.vogel?.bild(dt);
-    for (const q in this.offen) { const h = this.sp.held.p; if (this.sp.szene || this.sp.titelAn || this.sp.duett.an) break; if (q === 'fis' && hypot(h.x + 27.5, h.z - 181) > 5.5) continue; if (q === 'turm' && (this.sp.zone !== 'wolken' || hypot(h.x, h.z + 129) > 9)) continue; if (this.offen[q] > 0) { this.offen[q] -= dt; continue; } delete this.offen[q]; this.los(q); } }
+    for (const q in this.offen) { const h = this.sp.held.p; if (this.sp.szene || this.sp.titelAn || this.sp.duett.an) break; if (q === 'fis' && hypot(h.x + 27.5, h.z - 181) > 5.5) continue; if (q === 'bruch' && this.sp.zone !== 'wolken') continue; if (q === 'turm' && (this.sp.zone !== 'wolken' || hypot(h.x, h.z + 129) > 9)) continue; if (this.offen[q] > 0) { this.offen[q] -= dt; continue; } delete this.offen[q]; this.los(q); } }
   // Kamerafahrt: von (p, z) nach (p2, z2) in d Sekunden
   fahrt(p, z, p2 = p, z2 = z, d = 4, f = 46) { this.k = { p, z, p2, z2, d, f, t: 0 }; }
   kamera(o) { const k = this.k; if (!k) return false; const t = weich(klemm(k.t / k.d)); o.p.lerpVectors(k.p, k.p2, t); o.z.lerpVectors(k.z, k.z2, t); o.p.y += sin(this.sp.t * .5) * .03; o.f = k.f; return true; }

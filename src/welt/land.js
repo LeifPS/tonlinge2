@@ -37,6 +37,8 @@ export class Land {
   }
   stoss(x, z, r, oben, stand) { const k = floor(x / 8) + floor(z / 8) * 4096; if (!this.koll.has(k)) this.koll.set(k, []); const o = { x, z, r, oben, stand }; this.koll.get(k).push(o); return o; }
   stoesse(x, z) { const o = [], a = floor(x / 8), b = floor(z / 8); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const l = this.koll.get(a + i + (b + j) * 4096); if (l) o.push(...l); } return o; }
+  // Büsche und Bäume im Umkreis, mit grober Breite
+  pflanzenBei(x, z, r) { const o = [], B = { busch: 1.0, farn: .7, schilf: .6, heide: .5, fels: .9, eiche: .5, tanne: 1.5, birke: .4, kirsch: .5, weide: 1.6, pilz: .4, riese: 1.4, pappel: .8, pinie: .5, kaktus: .5, saeule: 1, stumpf: .6 }; const a = floor((x + 512) / 32), b = floor((z + 512) / 32); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const e of this.zellen.get(a + i + (b + j) * 64)?.L || []) if (hypot(e.x - x, e.z - z) < r) o.push({ x: e.x, z: e.z, r: (B[e.name] || .4) * e.s }); return o; }
   pflegePflanzen(kam, q) {
     const f = this.fr ||= new THREE.Frustum(), m = this.fm ||= new THREE.Matrix4(), S = this.sp ||= new THREE.Sphere(new THREE.Vector3(), 30); m.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse); f.setFromProjectionMatrix(m); const c = kam.position, nah = q.baumNah, weit = q.weit; for (const k in this.sorten) { const s = this.sorten[k]; if (s) s.nah.n = s.fern.n = 0; }
     const Z = []; for (const z of this.zellen.values()) { const d = hypot(z.x - c.x, z.z - c.z); if (d > 1100 * weit) continue; S.center.set(z.x, z.y + 4, z.z); if (d > 52 && !f.intersectsSphere(S)) continue; Z.push([d, z]); } Z.sort((a, b) => a[0] - b[0]);

@@ -76,7 +76,7 @@ input,select{font:inherit;color:var(--tinte)}
 .finger .f4{width:62px;height:62px;right:92px;bottom:92px}
 .finger button:active{transform:scale(.93)}
 body.fing .finger{display:block}
-body.fing .stufe{bottom:auto;top:calc(12px + var(--so));left:calc(76px + var(--sl))}
+body.fing .stufe{bottom:auto;top:calc(12px + var(--so));left:calc(16px + var(--sl))}
 body.fing .taste,body.fing .rund i{display:none}
 body.fing .gew{bottom:calc(210px + var(--su))}
 /* Gespräch */
@@ -186,7 +186,10 @@ body.fing .gew{bottom:calc(210px + var(--su))}
  .hinw{font-size:16px;padding:11px 28px 13px}
  .tat{font-size:17px;padding:8px 22px 10px;bottom:calc(12vh + var(--su))}
 }
-@media (orientation:portrait){.zwei{grid-template-columns:1fr;grid-template-rows:1.1fr 1fr;gap:8px}.gestalt{right:50%;transform:translateX(50%);top:auto;bottom:calc(1vh + var(--su));width:97vw;max-height:58vh}.gestalt .roll{max-height:40vh}.ziel{max-width:58vw}body.fing .tat{bottom:calc(230px + var(--su))}.kompass{width:46vw;left:36%}canvas#band{height:30vh}}
+@media (orientation:portrait){.zwei{grid-template-columns:1fr;grid-template-rows:1.1fr 1fr;gap:8px}.gestalt{right:50%;transform:translateX(50%);top:auto;bottom:calc(1vh + var(--su));width:97vw;max-height:58vh}.gestalt .roll{max-height:40vh}.ziel{max-width:58vw}body.fing .tat{bottom:calc(230px + var(--su))}.kompass{width:92vw;left:50%;top:calc(66px + var(--so))}.ziel{top:calc(116px + var(--so))}body.fing .stufe{left:calc(14px + var(--sl))}.stufe .xp{width:84px}canvas#band{height:30vh}}
 .flugz{position:absolute;left:50%;top:calc(62px + var(--so));transform:translateX(-50%);padding:8px 34px 10px;background:var(--zug-nacht) center/100% 100% no-repeat;text-align:center;font-weight:800;z-index:2}
 .flugz b{display:block;font:400 30px/1.1 Titel,serif;color:#f9cf80;min-width:110px}
 .finger .f5{width:58px;height:58px;right:14px;bottom:180px}
+img:not([src]){visibility:hidden}
+.wahlr .kn{padding:.62em 1.5em .68em;background-image:var(--zug-gold);font-size:18px}
+.wahlr .kn.leise{background-image:var(--zug-papier)}
