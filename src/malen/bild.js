@@ -6,7 +6,7 @@ export const GUETE = { // Stufen für verschiedene Geräte
 };
 export class Bild {
   constructor(canvas, o = {}) {
-    THREE.ColorManagement.enabled = false; const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.foto }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false; r.info.autoReset = false;
+    THREE.ColorManagement.enabled = false; const r = this.r = new THREE.WebGLRenderer({ canvas, context: o.gl, depth: false, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.foto }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false; r.info.autoReset = false;
     this.papier = o.papier; this.kamS = new THREE.OrthographicCamera(-20, 20, 20, -20, 1, 260); this.kamR = new THREE.PerspectiveCamera(); this.n = 0;
     const kl = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }); this.b1 = kl(); this.b2 = kl(); this.g1 = kl(); this.g2 = kl(); this.rtE = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
     const v = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', m = (f, un) => new THREE.ShaderMaterial({ vertexShader: v, fragmentShader: f, uniforms: un, depthTest: false, depthWrite: false });
