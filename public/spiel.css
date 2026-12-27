@@ -198,3 +198,6 @@ img:not([src]){visibility:hidden}
 
 :has(>.flugz)>.hinw{top:calc(150px + var(--so))}:has(>.flugz) .ziel{visibility:hidden}@media (orientation:portrait){.hinw{top:calc(25vh + var(--so))}.flugz{top:calc(112px + var(--so))}:has(>.flugz)>.hinw{top:calc(25vh + var(--so))}}
 @media (orientation:portrait){.ort{top:calc(37vh + var(--so))}}
+.foto{position:absolute;inset:0;pointer-events:none;z-index:6}.foto .wahlr{position:absolute;margin:0;pointer-events:none}.foto .wahlr button{pointer-events:auto}
+.foto .links,.foto .rechts{flex-direction:column;top:50%;transform:translateY(-56%)}.foto .links{left:calc(16px + var(--sl));align-items:flex-start}.foto .rechts{right:calc(16px + var(--sr));align-items:flex-end}.foto .unten{left:50%;bottom:calc(14px + var(--su));transform:translateX(-50%);width:max-content;max-width:94vw;justify-content:center}
+@media (max-width:700px),(max-height:480px){.foto .wahlr{gap:4px}.foto .wahlr button{padding:5px 11px 7px;font-size:14px;min-height:38px}.foto .wahlr .kn{font-size:15px;padding:5px 14px 7px}}

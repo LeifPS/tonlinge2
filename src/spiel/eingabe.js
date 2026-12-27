@@ -1,5 +1,5 @@
 // Tastatur, Maus, Finger und Gamepad ergeben dieselben Befehle
-const T = { KeyW: 'vor', ArrowUp: 'vor', KeyS: 'zur', ArrowDown: 'zur', KeyA: 'li', ArrowLeft: 'li', KeyD: 're', ArrowRight: 're', Space: 'sprung', ShiftLeft: 'renn', ShiftRight: 'renn', KeyC: 'schleich', ControlLeft: 'schleich', KeyE: 'tat', Enter: 'tat', KeyQ: 'spiel', KeyF: 'lausch', KeyM: 'karte', KeyB: 'buch', Tab: 'buch', KeyI: 'instr', Escape: 'pause', KeyP: 'pause', KeyR: 'vogel' };
+const T = { KeyW: 'vor', ArrowUp: 'vor', KeyS: 'zur', ArrowDown: 'zur', KeyA: 'li', ArrowLeft: 'li', KeyD: 're', ArrowRight: 're', Space: 'sprung', ShiftLeft: 'renn', ShiftRight: 'renn', KeyC: 'schleich', ControlLeft: 'schleich', KeyE: 'tat', Enter: 'tat', KeyQ: 'spiel', KeyF: 'lausch', KeyM: 'karte', KeyB: 'buch', Tab: 'buch', KeyI: 'instr', Escape: 'pause', KeyP: 'pause', KeyR: 'vogel', KeyG: 'foto' };
 export class Eingabe {
   constructor(flaeche) {
     this.x = this.z = this.mag = 0; this.dx = this.dy = this.zoom = 0; this.an = {}; this.neu = new Set(); this.finger = matchMedia('(pointer:coarse)').matches; this.art = this.finger ? 'finger' : 'taste'; this.f = flaeche; this.stick = null; this.dreh = null; this.zeiger = null; this.sperr = 0; this.empf = 1; this.gross = 0;
