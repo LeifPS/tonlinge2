@@ -4,11 +4,11 @@
 @font-face{font-family:Text;src:url(schrift/kursiv.woff2) format('woff2');font-weight:500;font-style:italic;font-display:block}
 :root{--creme:#fff4de;--papier:#f8ead0;--papier2:#efdcbc;--tinte:#3a2748;--tinte2:#6d5674;--gold:#e9a94a;--gold2:#c9803a;--rose:#c9657a;--nacht:#2a2140;--so:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--su:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--nacht);font:500 17px/1.38 Text,sans-serif;color:var(--creme);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{height:100%;overflow:hidden;background:var(--nacht);font:500 17px/1.38 Text,sans-serif;color:var(--creme);touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 canvas#bild{position:fixed;inset:0;display:block;touch-action:none}
 canvas#band{position:fixed;left:0;right:0;bottom:0;width:100%;height:34vh;pointer-events:none;display:none}
 #ui{position:fixed;inset:0;pointer-events:none;z-index:5}
-#ui>*{pointer-events:none}
+.hud.aus *,.fen:not(.da) *,.titel:not(.da) *{pointer-events:none!important}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 input,select{font:inherit;color:var(--tinte)}
 .weg{display:none!important}
@@ -39,7 +39,6 @@ input,select{font:inherit;color:var(--tinte)}
 /* Anzeigen im Spiel */
 .hud{position:absolute;inset:0;transition:opacity .5s}
 .hud.aus{opacity:0;pointer-events:none}
-.hud.aus *{pointer-events:none!important}
 .kompass{position:absolute;left:50%;top:calc(8px + var(--so));transform:translateX(-50%);width:min(420px,38vw);height:46px}
 .ziel{position:absolute;right:calc(14px + var(--sr));top:calc(72px + var(--so));max-width:min(330px,44vw);text-align:right;padding:9px 20px 11px 30px;background:var(--zug-nacht) center/100% 100% no-repeat;pointer-events:auto;cursor:pointer}
 .ziel b{font:400 19px/1.15 Titel,serif;color:#f9cf80;display:block}
@@ -205,3 +204,7 @@ img:not([src]){visibility:hidden}
 .raster.vier{grid-template-columns:repeat(4,1fr)}.karte.an{background-image:var(--zug-gold)}
 @media (max-width:560px){.raster.vier{grid-template-columns:repeat(2,1fr)}}
 #laden .kn,#weg .kn{background:var(--zug-gold,linear-gradient(#f2bd62,#e8a94c)) center/100% 100% no-repeat;color:#3a2140;border-radius:10px;border:0;font-family:inherit;cursor:pointer}
+
+/* Mauszeiger in der Welt */
+.kompass,.stufe{pointer-events:auto;cursor:pointer}
+.schild.zeig{display:block;opacity:0;transition:opacity .16s;z-index:1}.schild.zeig.da{opacity:1}
