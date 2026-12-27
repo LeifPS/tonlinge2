@@ -25,6 +25,7 @@ npm run klang      # Klangpaket aus den Aufnahmen bauen (Ordner mit VCSL und VSC
 | `src/inhalt` | Arten, Orte, Aufgaben, Geschichte |
 | `src/spiel` | Spielablauf |
 | `src/ui` | Oberfläche |
+| `server` | kleiner Raum-Server zum Zusammenspielen (Cloudflare Durable Object, speichert nichts) |
 | `werkzeug` | Rechenwerkzeuge für Welt, Modelle, Klang |
 
 ## Klänge und Schriften
