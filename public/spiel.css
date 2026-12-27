@@ -189,3 +189,4 @@ body.fing .gew{bottom:calc(210px + var(--su))}
 @media (orientation:portrait){.zwei{grid-template-columns:1fr;grid-template-rows:1.1fr 1fr;gap:8px}.gestalt{right:50%;transform:translateX(50%);top:auto;bottom:calc(1vh + var(--su));width:97vw;max-height:58vh}.gestalt .roll{max-height:40vh}.ziel{max-width:58vw}body.fing .tat{bottom:calc(230px + var(--su))}.kompass{width:46vw;left:36%}canvas#band{height:30vh}}
 .flugz{position:absolute;left:50%;top:calc(62px + var(--so));transform:translateX(-50%);padding:8px 34px 10px;background:var(--zug-nacht) center/100% 100% no-repeat;text-align:center;font-weight:800;z-index:2}
 .flugz b{display:block;font:400 30px/1.1 Titel,serif;color:#f9cf80;min-width:110px}
+.finger .f5{width:58px;height:58px;right:14px;bottom:180px}

@@ -1,5 +1,5 @@
-import { Spiel, ARTEN, AUFGABEN } from './spiel/spiel.js'; import * as O from './inhalt/orte.js';
+import { Spiel, ARTEN, AUFGABEN } from './spiel/spiel.js'; import * as O from './inhalt/orte.js'; import { WEGE } from './welt/plan.js';
 const b = document.getElementById('lbalken'), t = document.getElementById('ltext'), S = ['Die Farben werden angerührt …', 'Die Wolken trocknen noch …', 'Die Instrumente werden gestimmt …', 'Die Tonlinge wachen auf …', 'Gleich geht es los …'];
 const sp = new Spiel(); window.TL2 = sp; sp.ARTEN = ARTEN; sp.AUFGABEN = AUFGABEN;
-sp.ORTE = O;
+sp.ORTE = O; sp.WEGE = WEGE;
 sp.lade((p) => { b.style.width = p * 100 + '%'; t.textContent = S[Math.min(4, Math.floor(p * 5))]; }).then(() => { sp.start(); setTimeout(() => { const l = document.getElementById('laden'); l.style.opacity = 0; setTimeout(() => l.remove(), 1000); }, 350); if (sp.liesLokal('tonlinge2-neu')) { try { localStorage.removeItem('tonlinge2-neu'); localStorage.removeItem('tonlinge2'); } catch (e) { void e; } sp.alt = null; sp.los('neu'); } }).catch((e) => { console.error(e.stack || e); t.textContent = 'Das Spiel konnte nicht geladen werden. Bitte lade die Seite neu. Falls das nicht hilft, unterstützt dein Browser vielleicht kein WebGL 2.'; });
